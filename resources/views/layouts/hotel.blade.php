@@ -16,32 +16,33 @@
             <p class="text-xs uppercase tracking-wider text-slate-500">Hotel &amp; Lodges</p>
         </div>
         <nav class="space-y-1 text-sm">
-            @foreach ([['Dashboard', 'dashboard'], ['Semáforo de habitaciones', 'rooms.board']] as [$label, $route])
+            @foreach ([['Dashboard', 'dashboard', 'dashboard'], ['Semáforo de habitaciones', 'rooms.board', 'rooms.*'], ['Check-in y Check-out', 'checkin.new', 'check*'], ['Servicios y Reservas', 'services.board', 'services.*'], ['Huéspedes', 'guests.index', 'guests.*']] as [$label, $route, $active])
                 <a href="{{ route($route) }}"
-                    class="flex items-center rounded-lg px-3 py-2 {{ request()->routeIs($route) ? 'bg-slate-900 font-semibold text-white' : 'text-slate-700 hover:bg-slate-100' }}">
-                {{ $label }}
+                    class="flex items-center rounded-lg px-3 py-2 {{ request()->routeIs($active) ? 'bg-slate-900 font-semibold text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                    {{ $label }}
                 </a>
-            @endforeach
-            @foreach (['Check-in y Check-out', 'Servicios y Reservas', 'Huéspedes'] as $item)
-                <span class="flex items-center justify-between rounded-lg px-3 py-2 text-slate-400">
-                    {{ $item }}
-                    <span class="text-[10px] uppercase">Pronto</span>
-                </span>
             @endforeach
         </nav>
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col">
-        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
-            <span class="text-sm capitalize text-slate-500">{{ now()->translatedFormat('l d \d\e F') }}</span>
-            <div class="flex items-center gap-4 text-sm">
-                <span class="font-semibold text-slate-900">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('hotel.logout') }}">
-                    @csrf
-                    <button type="submit" class="text-slate-500 hover:text-slate-900">Salir</button>
-                </form>
-            </div>
-        </header>
+    <header class="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3">
+        <span class="hidden text-sm capitalize text-slate-500 lg:block">{{ now()->translatedFormat('l d \d\e F') }}</span>
+
+        <form action="{{ route('guests.index') }}" method="GET" class="max-w-md flex-1">
+            <input type="search" name="search" value="{{ request('search') }}"
+                placeholder="Buscar huésped, documento o teléfono…"
+                class="w-full rounded-lg border-slate-200 bg-slate-50 text-sm focus:border-slate-400 focus:ring-0">
+        </form>
+
+        <div class="flex items-center gap-4 text-sm">
+            <span class="font-semibold text-slate-900">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('hotel.logout') }}">
+                @csrf
+                <button type="submit" class="text-slate-500 hover:text-slate-900">Salir</button>
+            </form>
+        </div>
+    </header>
 
         <main class="flex-1">
             {{ $slot }}

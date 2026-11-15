@@ -118,7 +118,8 @@
                                             {{ collect(explode(' ', $r->holder->full_name))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->join('') }}
                                         </div>
                                         <div>
-                                            <p class="font-semibold text-slate-900">{{ $r->holder->full_name }}</p>
+                                            <a href="{{ $m['type'] === 'checkin' ? route('checkin.show', $r->id) : route('checkout', ['reservationId' => $r->id]) }}"
+                                                class="font-semibold text-slate-900 hover:underline">{{ $r->holder->full_name }}</a>
                                             @if ($r->holder->document_number)
                                                 <p class="text-xs text-slate-500">{{ strtoupper($r->holder->document_type) }} {{ $r->holder->document_number }}</p>
                                             @endif

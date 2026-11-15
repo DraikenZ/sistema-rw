@@ -22,6 +22,16 @@ class ServiceBooking extends Model
         return $this->belongsTo(Service::class);
     }
 
+    public function getTimeRangeAttribute(): string
+    {
+    if (! $this->start_time) {
+        return 'Todo el día';
+    }
+
+    return substr($this->start_time, 0, 5)
+        . ($this->end_time ? ' – ' . substr($this->end_time, 0, 5) : '');
+    }
+
     // ¿Ya está ocupado ese servicio en ese horario? (quincho, tinaja, pool, masaje)
     public static function hasConflict(int $serviceId, string $date, string $start, string $end, ?int $ignoreId = null): bool
     {

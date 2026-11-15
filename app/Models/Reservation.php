@@ -53,4 +53,9 @@ class Reservation extends Model
     {
         return (int) $this->payments->sum('amount');
     }
+
+    public function getFolioAttribute(): string
+    {
+    return 'RW-' . ($this->created_at ?? now())->format('Y') . '-' . str_pad($this->id, 3, '0', STR_PAD_LEFT);
+    }
 }
