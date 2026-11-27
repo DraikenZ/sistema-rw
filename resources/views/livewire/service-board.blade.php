@@ -17,32 +17,27 @@
     $roomLabel = fn ($room) => substr($room->building->name, -1) . ' · ' . ($room->building->naming_type === 'numero' ? 'Hab. ' : '') . $room->name;
 @endphp
 
-<div class="space-y-6 p-6">
+    <div class="space-y-6 p-6">
 
     {{-- Encabezado --}}
-    <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Servicios y amenidades</p>
-            <h1 class="text-3xl font-bold text-slate-900">Gestión de servicios</h1>
-            <p class="text-sm capitalize text-slate-500">{{ $dateLabel }}</p>
-            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
-                <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">Ocupación del día: {{ $occupancy }}%</span>
-                <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">{{ $totalBookings }} reservas de servicio</span>
-            </div>
-        </div>
+    <x-page-header eyebrow="Servicios y amenidades" title="Gestión de servicios" :subtitle="ucfirst($dateLabel)" size="md">
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">Ocupación del día: {{ $occupancy }}%</span>
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">{{ $totalBookings }} reservas de servicio</span>
 
-        <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1.5">
-                <button wire:click="previousDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100">‹</button>
-                <input type="date" wire:model.live="date" class="rounded border-0 text-sm focus:ring-0">
-                <button wire:click="nextDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100">›</button>
-                <button wire:click="goToday" class="rounded bg-slate-100 px-3 py-1.5 text-sm font-semibold hover:bg-slate-200">Hoy</button>
+        <x-slot:actions>
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1.5">
+                    <button wire:click="previousDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Día anterior">‹</button>
+                    <input type="date" wire:model.live="date" class="rounded border-0 text-sm focus:ring-0" aria-label="Fecha">
+                    <button wire:click="nextDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Día siguiente">›</button>
+                    <button wire:click="goToday" class="rounded bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-200">Hoy</button>
+                </div>
+                <button wire:click="openForm()" class="rounded-lg bg-terracotta-600 px-5 py-3 text-sm font-bold text-white hover:bg-terracotta-700">
+                    + Nueva reserva de servicio
+                </button>
             </div>
-            <button wire:click="openForm()" class="rounded-lg bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800">
-                + Nueva reserva de servicio
-            </button>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     @if (session('ok'))
         <div class="rounded-lg bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ session('ok') }}</div>

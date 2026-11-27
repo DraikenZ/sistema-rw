@@ -9,11 +9,20 @@
 <div class="space-y-6 p-6">
 
     {{-- Encabezado --}}
-    <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mesa de operaciones</p>
-        <h1 class="text-3xl font-bold text-slate-900">{{ $greeting }}, {{ $firstName }}!</h1>
-        <p class="text-sm capitalize text-slate-500">{{ $dateLabel }} · resumen operativo de hoy</p>
-    </div>
+    <section class="relative mb-6 overflow-hidden rounded-2xl bg-forest px-6 py-7 text-ivory">
+        <div class="rw-forest rw-fade-l absolute inset-y-0 right-0 w-2/3" aria-hidden="true"></div>
+        <div class="relative flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-ivory/75">Mesa de operaciones</p>
+                <h1 class="text-2xl font-extrabold sm:text-3xl">{{ $greeting }}, {{ $firstName }}!</h1>
+                <p class="mt-1 text-sm text-ivory/80">{{ $dateLabel }} · resumen operativo de hoy</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ route('checkin.new') }}" class="rounded-lg bg-terracotta-600 px-4 py-2 text-sm font-bold text-white hover:bg-terracotta-700">Check-in exprés</a>
+                <a href="{{ route('rooms.board') }}" class="rounded-lg border border-ivory/40 px-4 py-2 text-sm font-bold text-ivory hover:bg-ivory/10">Ver semáforo</a>
+            </div>
+        </div>
+    </section>
 
     {{-- Tarjetas --}}
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -20,18 +20,15 @@
 <div class="space-y-6 p-6">
 
     {{-- Encabezado --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
-        <div>
-            <h1 class="text-2xl font-bold text-slate-900">Directorio y ficha del huésped</h1>
-            <p class="text-sm text-slate-500">Datos, historial, preferencias y servicios contratados</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-slate-700">En estadía: {{ $inHouse }} pax</span>
-            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-slate-700">Check-out hoy: {{ $departuresToday }}</span>
-            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-slate-700">Llegadas hoy: {{ $arrivalsToday }} pax</span>
-            <button wire:click="startNew" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800">+ Nuevo huésped</button>
-        </div>
-    </div>
+    <x-page-header eyebrow="Ficha digital" title="Directorio y ficha del huésped"
+        subtitle="Datos, historial, preferencias y servicios contratados">
+        <x-slot:actions>
+            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">En estadía: {{ $inHouse }} pax</span>
+            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Check-out hoy: {{ $departuresToday }}</span>
+            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Llegadas hoy: {{ $arrivalsToday }} pax</span>
+            <button wire:click="startNew" class="rounded-lg bg-terracotta-600 px-4 py-2 text-sm font-bold text-white hover:bg-terracotta-700">+ Nuevo huésped</button>
+        </x-slot:actions>
+    </x-page-header>
 
     @if (session('ok'))
         <div class="rounded-lg bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ session('ok') }}</div>
@@ -41,7 +38,7 @@
 
         {{-- Lista --}}
         <section class="space-y-3">
-            <input type="search" wire:model.live.debounce.300ms="search" class="{{ $input }}" placeholder="Buscar por nombre, documento, correo o teléfono…">
+            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Buscar por nombre, documento, correo o teléfono…" class="rw-field">
 
             <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
                 @foreach ($filters as $key => [$text, $countKey])
@@ -52,7 +49,7 @@
                 @endforeach
             </div>
 
-            <select wire:model.live="tag" class="{{ $input }}">
+            <select wire:model.live="tag" class="rw-field">
                 <option value="">Todas las etiquetas</option>
                 @foreach ($allTags as $t)
                     <option value="{{ $t->id }}">{{ $t->name }}</option>
@@ -124,7 +121,7 @@
                         </div>
                         <div>
                             <label class="{{ $lbl }}">Tipo de documento</label>
-                            <select wire:model="f_doc_type" class="{{ $input }}">
+                            <select wire:model.live="tag" class="rw-field">
                                 <option value="rut">RUT</option>
                                 <option value="pasaporte">Pasaporte</option>
                                 <option value="ci">CI</option>

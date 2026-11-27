@@ -10,11 +10,12 @@
 @endphp
 
 <div class="space-y-6 p-6">
+    <x-page-header eyebrow="Recepción" title="Check-in y check-out" subtitle="Registra llegadas y salidas de huéspedes" />
 
     {{-- Pestañas --}}
     <div class="flex flex-wrap items-center gap-4">
         <div class="flex rounded-lg bg-slate-100 p-1 text-sm font-semibold">
-            <a href="{{ route('checkin.new') }}" class="rounded-md bg-slate-900 px-4 py-2 text-white">Check-in</a>
+            <a href="{{ route('checkin.new') }}" aria-current="page" class="rounded-md bg-slate-900 px-4 py-2 text-white">Check-in</a>
             <a href="{{ route('checkout') }}" class="rounded-md px-4 py-2 text-slate-600 hover:text-slate-900">Check-out</a>
         </div>
 

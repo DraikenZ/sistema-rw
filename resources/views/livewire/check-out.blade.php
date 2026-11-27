@@ -11,11 +11,12 @@
 @endphp
 
 <div class="space-y-6 p-6">
+    <x-page-header eyebrow="Recepción" title="Check-in y check-out" subtitle="Registra llegadas y salidas de huéspedes" size="sm" />
 
     {{-- Pestañas --}}
     <div class="flex rounded-lg bg-slate-100 p-1 text-sm font-semibold w-fit">
         <a href="{{ route('checkin.new') }}" class="rounded-md px-4 py-2 text-slate-600 hover:text-slate-900">Check-in</a>
-        <a href="{{ route('checkout') }}" class="rounded-md bg-slate-900 px-4 py-2 text-white">Check-out</a>
+        <a href="{{ route('checkout') }}" aria-current="page" class="rounded-md bg-slate-900 px-4 py-2 text-white">Check-out</a>
     </div>
 
     @if (session('ok'))
@@ -175,7 +176,7 @@
                     </div>
 
                     <button type="button" wire:click="complete" wire:loading.attr="disabled"
-                            class="rounded-lg bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800">
+                            class="rounded-lg bg-terracotta-600 px-6 py-3 text-sm font-bold text-white hover:bg-terracotta-700">
                         Completar check-out
                     </button>
                     @if ($selected->check_out_date->isFuture())

@@ -12,19 +12,17 @@
 <div class="space-y-6 p-6">
 
     {{-- Encabezado y fecha --}}
-    <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Semáforo operativo</p>
-            <h1 class="text-3xl font-bold text-slate-900">Semáforo de habitaciones</h1>
-            <p class="text-sm capitalize text-slate-500">{{ $dateLabel }} · {{ $all->count() }} unidades monitoreadas</p>
-        </div>
-        <div class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1.5">
-            <button wire:click="previousDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100">‹</button>
-            <input type="date" wire:model.live="date" class="rounded border-0 text-sm focus:ring-0">
-            <button wire:click="nextDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100">›</button>
-            <button wire:click="goToday" class="rounded bg-slate-100 px-3 py-1.5 text-sm font-semibold hover:bg-slate-200">Hoy</button>
-        </div>
-    </div>
+    <x-page-header eyebrow="Semáforo operativo" title="Semáforo de habitaciones"
+        :subtitle="ucfirst($dateLabel) . ' · ' . $all->count() . ' unidades monitoreadas'" size="md">
+        <x-slot:actions>
+            <div class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1.5">
+                <button wire:click="previousDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Día anterior">‹</button>
+                <input type="date" wire:model.live="date" class="rounded border-0 text-sm focus:ring-0" aria-label="Fecha">
+                <button wire:click="nextDay" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Día siguiente">›</button>
+                <button wire:click="goToday" class="rounded bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-200">Hoy</button>
+            </div>
+        </x-slot:actions>
+    </x-page-header>
 
     {{-- Tarjetas de resumen --}}
     <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
