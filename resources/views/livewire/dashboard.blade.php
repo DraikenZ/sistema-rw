@@ -94,15 +94,72 @@
     </div>
 
     <div class="grid gap-6 xl:grid-cols-3">
+        {{-- Calendario mensual --}}
+        <section class="overflow-hidden rounded-xl border border-slate-200 bg-white p-5 xl:col-span-2 xl:col-start-1 xl:row-start-1">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Calendario de movimientos</h2>
+                    <p class="text-xs text-slate-500">Llegadas y salidas del mes · toca un día para ver su detalle</p>
+                </div>
+                <div class="flex items-center gap-1 rounded-lg border border-slate-200 p-1">
+                    <button type="button" wire:click="shiftMonth(-1)" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Mes anterior">‹</button>
+                    <span class="min-w-[9rem] text-center text-sm font-bold text-slate-900" aria-live="polite">{{ $monthLabel }}</span>
+                    <button type="button" wire:click="shiftMonth(1)" class="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" aria-label="Mes siguiente">›</button>
+                    <button type="button" wire:click="goToday" class="rounded bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-200">Hoy</button>
+                </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-bold uppercase text-slate-500">
+                @foreach (['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] as $w)
+                    <div class="py-1">{{ $w }}</div>
+                @endforeach
+            </div>
+
+            <div class="grid grid-cols-7 gap-1">
+                @foreach ($weeks as $week)
+                    @foreach ($week as $day)
+                        <button type="button" wire:key="day-{{ $day['date'] }}" wire:click="selectDay('{{ $day['date'] }}')"
+                                aria-label="{{ $day['label'] }}: {{ $day['in'] }} llegadas, {{ $day['out'] }} salidas"
+                                @if ($day['date'] === $selected) aria-current="date" @endif
+                                class="flex min-h-[4.25rem] flex-col items-start gap-1 rounded-lg border p-1.5 text-left transition
+                                    {{ $day['date'] === $selected ? 'border-lagoon bg-blue-50 ring-2 ring-lagoon' : 'border-slate-200 hover:bg-slate-100' }}
+                                    {{ $day['inMonth'] ? '' : 'opacity-50' }}">
+                            <span class="{{ $day['isToday'] ? 'grid h-6 w-6 place-items-center rounded-full bg-slate-900 text-xs font-bold text-white' : 'text-sm font-semibold text-slate-800' }}">{{ $day['day'] }}</span>
+                            <span class="flex flex-wrap gap-1">
+                                @if ($day['in'])
+                                    <span class="rounded bg-blue-100 px-1.5 py-0.5 text-xs font-bold text-blue-800">↓ {{ $day['in'] }}</span>
+                                @endif
+                                @if ($day['out'])
+                                    <span class="rounded bg-terracotta-100 px-1.5 py-0.5 text-xs font-bold text-terracotta-800">↑ {{ $day['out'] }}</span>
+                                @endif
+                            </span>
+                        </button>
+                    @endforeach
+                @endforeach
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-4 text-xs text-slate-600">
+                <span><span class="rounded bg-blue-100 px-1.5 py-0.5 font-bold text-blue-800">↓</span> Check-in (llegadas)</span>
+                <span><span class="rounded bg-terracotta-100 px-1.5 py-0.5 font-bold text-terracotta-800">↑</span> Check-out (salidas)</span>
+            </div>
+            <div class="rw-ridge -mx-5 -mb-5 mt-3 h-12" aria-hidden="true"></div>
+        </section>
 
         {{-- Movimientos del día --}}
-        <section class="rounded-xl border border-slate-200 bg-white xl:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-100 p-5">
+        <section class="rounded-xl border border-slate-200 bg-white xl:col-span-2 xl:col-start-1 xl:row-start-2">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Check-ins y Check-outs de hoy</h2>
+                    <h2 class="text-lg font-bold text-slate-900">
+                        {{ $isToday ? 'Check-ins y Check-outs de hoy' : 'Check-ins y Check-outs · ' . $selectedLabel }}
+                    </h2>
                     <p class="text-xs text-slate-500">Control de llegadas, salidas y pagos pendientes</p>
                 </div>
-                <span class="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ $movements->count() }} movimientos</span>
+                <div class="flex items-center gap-2">
+                    @unless ($isToday)
+                        <button type="button" wire:click="goToday" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">Volver a hoy</button>
+                    @endunless
+                    <span class="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ $movements->count() }} movimientos</span>
+                </div>
             </div>
 
             <div class="overflow-x-auto">
@@ -181,7 +238,9 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-5 py-10 text-center text-slate-500">No hay movimientos programados para hoy.</td>
+                                <td colspan="6" class="px-5 py-10 text-center text-slate-500">
+                                    {{ $isToday ? 'No hay movimientos programados para hoy.' : 'No hay movimientos programados para este día.' }}
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -190,7 +249,7 @@
         </section>
 
         {{-- Resumen del semáforo --}}
-        <section class="rounded-xl border border-slate-200 bg-white p-5">
+        <section class="rounded-xl border border-slate-200 bg-white p-5 xl:col-start-3 xl:row-start-1 xl:row-span-2">
             <div class="flex items-center justify-between">
                 <h2 class="text-lg font-bold text-slate-900">Semáforo de habitaciones</h2>
                 <a href="{{ route('rooms.board') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-900">Ver matriz completa →</a>
